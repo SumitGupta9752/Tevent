@@ -1,0 +1,14 @@
+{
+  "name": "tevent-firestore-migrations",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Firestore schema migration scripts for tevent",
+  "main": "migrate-firestore-schema.js",
+  "scripts": {
+    "migrate:dry-run": "node migrate-firestore-schema.js --dry-run",
+    "migrate:commit": "node migrate-firestore-schema.js --commit"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.2"
+  }
+}

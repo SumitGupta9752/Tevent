@@ -44,6 +44,10 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 
+# Node dependencies
+/functions/node_modules/
+/scripts/node_modules/
+
 # Sensitive local credentials and service config
 /android/key.properties
 /android/app/google-services.json

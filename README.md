@@ -1,123 +1,182 @@
-# tevent_app
+# Tevent App
 
-Flutter app with clean architecture, Firebase email authentication, Firestore user profile, and Riverpod state management.
+Tevent is a multi-role Flutter marketplace for event services, connecting Event Hosts with Vendors and Event Planners.
 
-## Features
+The app includes authentication, role-based onboarding, service discovery, lead/request workflows, chat-style request details, notifications, and subscription gating.
 
-- Material 3 app theme with royal blue primary color
-- Global Riverpod setup using `ProviderScope`
-- Splash flow:
-	- Auth check
-	- Route to Login or Hoster Home
-- Email/password auth:
-	- Login
-	- Signup
-	- Forgot password reset link
-- Firestore user document creation on signup (role defaults to `EventHoster`)
+## Table of Contents
 
-## Firebase Setup
+- [Overview](#overview)
+- [Core Capabilities](#core-capabilities)
+- [Tech Stack](#tech-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Configuration](#configuration)
+- [Firestore Data Model (High-Level)](#firestore-data-model-high-level)
+- [Scripts and Cloud Functions](#scripts-and-cloud-functions)
+- [Testing](#testing)
+- [Troubleshooting](#troubleshooting)
+- [Security Notes](#security-notes)
 
-### Android (configured)
+## Overview
 
-- Firebase package id is set to `com.Tevent.app`
-- `android/app/google-services.json` is already present
-- Google services plugin is enabled in Gradle
+Tevent supports three user roles:
 
-### iOS (final file required)
+- EventHoster: discovers providers and creates service requests.
+- Vendor: receives and responds to incoming host requests.
+- EventPlanner: manages planner profile/packages and receives relevant requests.
 
-1. In Firebase Console, add iOS app with bundle id `com.Tevent.app`
-2. Download `GoogleService-Info.plist`
-3. Place it at `ios/Runner/GoogleService-Info.plist`
-4. Ensure it is added to the Runner target in Xcode
+The app uses Firebase Authentication and Firestore as its primary backend, with Riverpod for state management and feature-first Flutter modules.
 
-A template file is available at `ios/Runner/GoogleService-Info.plist.example`.
+## Core Capabilities
 
-## Firestore Structure
+- Email/password authentication with verification flow.
+- Intro slider and splash routing pipeline.
+- Multi-role routing and role-aware dashboard experiences.
+- Vendor and planner onboarding/profile management.
+- Search, filters, and location-aware provider discovery.
+- Request creation and request lifecycle handling.
+- In-app notification inbox + push notification integration.
+- Subscription status checks and upgrade flow.
+- English and Hindi localization support.
 
-All mobile marketplace data is read from the unified `vendors` collection.
-Vendors and Event Planners are differentiated by the `role` field.
+## Tech Stack
 
-### users/{userId}
+- Flutter (Material 3)
+- Dart
+- Firebase Auth
+- Cloud Firestore
+- Firebase Cloud Messaging
+- Firebase Cloud Functions (Node.js)
+- Riverpod
+- Shared Preferences
+- Cloudinary (media upload)
 
-- `email`
-- `name`
-- `mobile`
-- `role` (always `EventHoster` for mobile users)
-- `profilepic` (optional)
-- `createdAt`
+## Project Structure
 
-### vendors/{vendorId}
+```text
+lib/
+	core/          # constants, theme, localization, utils
+	features/      # auth, hoster, requests, role_selection, notifications, subscription, splash, onboarding
+	shared/        # cross-feature services, providers, screens, widgets
+functions/       # Firebase Cloud Functions
+scripts/         # schema migration and config scripts
+test/            # widget/unit tests
+```
 
-- `role` (`Vendor` or `EventPlanner`)
-- `userId`
-- `businessName`
-- `packageName` (optional)
-- `category`
-- `services` (array, optional)
-- `location`
-- `description`
-- `serviceDetails` (optional)
-- `pricing`
-- `rating`
-- `ratingCount`
-- `ratingTotal` (optional)
-- `images` (array)
-- `image` (legacy single image, optional)
-- `isActive`
-- `createdAt`
-- Legacy/optional: `name`, `serviceType`, `priceRange`, `experience`
+## Getting Started
 
-### hosts/{userId}
+### Prerequisites
 
-- `userId`
-- `name`
-- `organization` (optional)
-- `createdAt`
+- Flutter SDK (stable)
+- Dart SDK (as required by Flutter)
+- Android Studio or VS Code with Flutter tooling
+- Firebase project configured for Android (and iOS if needed)
 
-### requests/{requestId}
-
-- `userId`
-- `vendorId`
-- `vendorRole` (`Vendor` or `EventPlanner`)
-- `vendorName`
-- `vendorPhone`
-- `userName`
-- `location`
-- `eventDate`
-- `message`
-- `status` (`pending`, `available`, `not_available`, `expired`)
-- `createdAt`
-- `expiryTime`
-- `responseMessage` (optional)
-- `respondedAt` (optional)
-
-### subscriptions/{userId}
-
-- `role` (`Vendor` or `EventPlanner`)
-- `totalRequestsAllowed`
-- `requestsUsed`
-- `isActive`
-- `planName`
-- `startDate`
-- `endDate`
-
-### planner/{userId}/packages (legacy/admin)
-
-- `packageId`
-- `packageName`
-- `businessName`
-- `location`
-- `description`
-- `serviceDetails`
-- `services`
-- `pricing`
-- `images`
-- `createdAt`
-- `isActive`
-
-## Run
+### Install Dependencies
 
 ```bash
 flutter pub get
+```
+
+### Run the App
+
+```bash
 flutter run
 ```
+
+### Build APK (Release)
+
+```bash
+flutter build apk --release
+```
+
+## Configuration
+
+### Firebase
+
+- Android package name: `com.Tevent.app`
+- Place Android Firebase config at:
+	- `android/app/google-services.json`
+- For iOS:
+	- Add app in Firebase Console
+	- Download `GoogleService-Info.plist`
+	- Place it at `ios/Runner/GoogleService-Info.plist`
+
+### App Secrets and Local Credentials
+
+Do not commit local secret/config files. This repository ignores sensitive files such as:
+
+- `android/key.properties`
+- `android/upload-keystore.jks`
+- `android/app/upload-keystore.jks`
+- `android/app/google-services.json`
+- `android/app/src/main/assets/adi-registration.properties`
+
+### Optional Integrations
+
+- Cloudinary config is used for profile/service image upload.
+- Ensure all required API keys and presets are configured before onboarding uploads.
+
+## Firestore Data Model (High-Level)
+
+Main collections used by the app:
+
+- `users`
+- `vendors`
+- `planner`
+- `requests`
+- `subscriptions`
+- `notifications`
+
+Typical usage:
+
+- `users` stores account-level profile and role metadata.
+- `vendors` and `planner` store service provider profiles and listing details.
+- `requests` manages host-provider interaction lifecycle.
+- `subscriptions` manages lead limits and access gating.
+- `notifications` powers in-app inbox and push triggers.
+
+## Scripts and Cloud Functions
+
+### Firestore Migration Script
+
+From the scripts directory:
+
+```bash
+cd scripts
+npm install
+npm run migrate:dry-run
+npm run migrate:commit
+```
+
+### Firebase Functions
+
+Functions source is in `functions/` and includes notification fan-out logic for new notification documents.
+
+To deploy (from project root):
+
+```bash
+firebase deploy --only functions
+```
+
+## Testing
+
+Run tests:
+
+```bash
+flutter test
+```
+
+## Troubleshooting
+
+- If login/signup fails unexpectedly, verify Firebase Auth providers are enabled.
+- If push notifications do not appear, confirm FCM token registration and notification permissions.
+- If release build signing fails, verify local keystore paths in `android/key.properties`.
+- If provider lists are empty, validate Firestore security rules and collection document shape.
+
+## Security Notes
+
+- Never commit private keys, service account files, or local signing credentials.
+- Rotate exposed credentials immediately if they were ever committed.
+- Prefer environment-specific secure secret management for CI/CD.

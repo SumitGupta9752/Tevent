@@ -2,6 +2,9 @@
 
 Tevent is a multi-role Flutter marketplace for event services, connecting Event Hosts with Vendors and Event Planners.
 
+- **Live Website:** [https://www.tevent.in/](https://www.tevent.in/)
+- **Backend API (Collaboration):** [`backend/`](./backend/) — sourced from [DeveloperPixel/tevent_backend](https://github.com/DeveloperPixel/tevent_backend)
+
 The app includes authentication, role-based onboarding, service discovery, lead/request workflows, chat-style request details, notifications, and subscription gating.
 
 ## Table of Contents
@@ -14,6 +17,7 @@ The app includes authentication, role-based onboarding, service discovery, lead/
 - [Configuration](#configuration)
 - [Firestore Data Model (High-Level)](#firestore-data-model-high-level)
 - [Scripts and Cloud Functions](#scripts-and-cloud-functions)
+- [Backend (Web / API)](#backend-web--api)
 - [Testing](#testing)
 - [Troubleshooting](#troubleshooting)
 - [Security Notes](#security-notes)
@@ -62,6 +66,7 @@ lib/
 functions/       # Firebase Cloud Functions
 scripts/         # schema migration and config scripts
 test/            # widget/unit tests
+backend/         # Django REST API backend for web/platform (see backend/README.md)
 ```
 
 ## Getting Started
@@ -159,6 +164,21 @@ To deploy (from project root):
 ```bash
 firebase deploy --only functions
 ```
+
+## Backend (Web / API)
+
+The Django REST Framework backend powering the Tevent web platform ([tevent.in](https://www.tevent.in/)) lives in [`backend/`](./backend/) (collaboration contribution from [DeveloperPixel/tevent_backend](https://github.com/DeveloperPixel/tevent_backend)).
+
+Key backend features:
+
+- Firebase-based user authentication (`backend/accounts/`)
+- Subscription plans & coupons (`backend/plans/`)
+- Razorpay payment integration & subscription tracking (`backend/subscriptions/`, `backend/payments/`)
+- Swagger/OpenAPI documentation & deployment configs (`Dockerfile`, `render.yaml`)
+
+See [`backend/README.md`](./backend/README.md) for setup and deployment instructions.
+
+> **Security note:** Local Firebase service account credentials (`google-services.json`) and Razorpay keys were excluded/sanitized when adding `backend/` to this repository. Copy `backend/env.example` to `backend/.env` and supply your own credentials locally.
 
 ## Testing
 

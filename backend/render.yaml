@@ -1,0 +1,49 @@
+services:
+  - type: web
+    name: tevent-backend
+    runtime: python
+    plan: standard
+    buildCommand: bash build.sh
+    startCommand: gunicorn -c gunicorn_config.py tevent.wsgi:application
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.0
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "False"
+      - key: USE_POSTGRES
+        value: "true"
+    autoDeploy: true
+    
+  - type: pserv
+    name: tevent-postgres
+    plan: standard
+    ipAllowList:
+      - source: 0.0.0.0/0
+        description: Allow all IPs
+
+databases:
+  - name: tevent_db
+    protocol: postgresql
+    plan: standard
+    maxConnections: 30
+    preemptible: false
+
+envVarGroups:
+  - name: tevent-frontend
+    envVars:
+      - key: CORS_ALLOWED_ORIGINS
+        value: "https://yourdomain.vercel.app"
+  
+  - name: tevent-firebase
+    envVars:
+      - key: FIREBASE_PROJECT_ID
+        value: "tevent-50393"
+      # Add other Firebase vars from your .env file
+  
+  - name: tevent-razorpay
+    envVars:
+      - key: RAZORPAY_KEY_ID
+        value: "rzp_live_your_key"
+      # RAZORPAY_KEY_SECRET should be added via Render dashboard

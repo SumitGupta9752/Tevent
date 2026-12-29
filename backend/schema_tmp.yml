@@ -1,0 +1,1724 @@
+openapi: 3.0.3
+info:
+  title: ''
+  version: 0.0.0
+paths:
+  /api/accounts/firebase-auth/:
+    post:
+      operationId: accounts_firebase_auth_create
+      description: |-
+        Authenticate user with Firebase ID token.
+        Creates user if doesn't exist.
+        Matches Firestore users/{userId} schema.
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FirebaseAuth'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/FirebaseAuth'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/FirebaseAuth'
+        required: true
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FirebaseAuth'
+          description: ''
+  /api/accounts/login/:
+    post:
+      operationId: accounts_login_create
+      description: Log in a Firebase user with email/password and return local user
+        details.
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailPasswordLogin'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmailPasswordLogin'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmailPasswordLogin'
+        required: true
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmailPasswordLogin'
+          description: ''
+  /api/accounts/register/:
+    post:
+      operationId: accounts_register_create
+      description: |-
+        Register new user with Firebase authentication.
+        Creates user matching Firestore users/{userId} schema.
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Register'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Register'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Register'
+        required: true
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Register'
+          description: ''
+  /api/accounts/users/:
+    get:
+      operationId: accounts_users_list
+      description: |-
+        User management viewset.
+        Manages users matching Firestore users/{userId} schema.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - accounts
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedCustomUserList'
+          description: ''
+    post:
+      operationId: accounts_users_create
+      description: |-
+        User management viewset.
+        Manages users matching Firestore users/{userId} schema.
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomUser'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomUser'
+          description: ''
+  /api/accounts/users/{id}/:
+    get:
+      operationId: accounts_users_retrieve
+      description: |-
+        User management viewset.
+        Manages users matching Firestore users/{userId} schema.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this User.
+        required: true
+      tags:
+      - accounts
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomUser'
+          description: ''
+    patch:
+      operationId: accounts_users_partial_update
+      description: |-
+        User management viewset.
+        Manages users matching Firestore users/{userId} schema.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this User.
+        required: true
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserDetailUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserDetailUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserDetailUpdate'
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDetailUpdate'
+          description: ''
+  /api/accounts/users/create_vendor/:
+    post:
+      operationId: accounts_users_create_vendor_create
+      description: Create vendor profile (for Firestore planner/{userId}).
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VendorOnboarding'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VendorOnboarding'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VendorOnboarding'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorOnboarding'
+          description: ''
+  /api/accounts/users/me/:
+    get:
+      operationId: accounts_users_me_retrieve
+      description: Get current user's profile.
+      tags:
+      - accounts
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomUser'
+          description: ''
+  /api/accounts/users/send_verification_email/:
+    post:
+      operationId: accounts_users_send_verification_email_create
+      description: Send verification email to user.
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomUser'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomUser'
+          description: ''
+  /api/accounts/users/update_details/:
+    patch:
+      operationId: accounts_users_update_details_partial_update
+      description: Update user details (name, mobile, profilepic).
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedUserDetailUpdate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedUserDetailUpdate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedUserDetailUpdate'
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserDetailUpdate'
+          description: ''
+  /api/accounts/users/update_vendor/:
+    patch:
+      operationId: accounts_users_update_vendor_partial_update
+      description: Update vendor profile.
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedCustomUser'
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomUser'
+          description: ''
+  /api/accounts/users/vendor_profile/:
+    get:
+      operationId: accounts_users_vendor_profile_retrieve
+      description: Get vendor profile.
+      tags:
+      - accounts
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomUser'
+          description: ''
+  /api/accounts/users/verify_email/:
+    post:
+      operationId: accounts_users_verify_email_create
+      description: Verify user email with token.
+      tags:
+      - accounts
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CustomUser'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CustomUser'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CustomUser'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomUser'
+          description: ''
+  /api/auth/login/:
+    post:
+      operationId: auth_login_create
+      description: Log in a Firebase user with email/password and return local user
+        details.
+      tags:
+      - auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmailPasswordLogin'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EmailPasswordLogin'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/EmailPasswordLogin'
+        required: true
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmailPasswordLogin'
+          description: ''
+  /api/payments/{payment_id}/:
+    get:
+      operationId: payments_retrieve
+      description: Get payment details.
+      parameters:
+      - in: path
+        name: payment_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - payments
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Payment'
+          description: ''
+  /api/plans/:
+    get:
+      operationId: plans_list
+      description: ViewSet for listing plans.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      - in: query
+        name: user_type
+        schema:
+          type: string
+          enum:
+          - planner
+          - vendor
+        description: |-
+          * `vendor` - Vendor/Partner
+          * `planner` - Event Planner
+      tags:
+      - plans
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPlanList'
+          description: ''
+  /api/plans/{id}/:
+    get:
+      operationId: plans_retrieve
+      description: ViewSet for listing plans.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: A unique value identifying this Plan.
+        required: true
+      tags:
+      - plans
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+          description: ''
+  /api/plans/{id}/details/:
+    get:
+      operationId: plans_details_retrieve
+      description: Get detailed plan information.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+        description: A unique value identifying this Plan.
+        required: true
+      tags:
+      - plans
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+          description: ''
+  /api/plans/all_plans/:
+    get:
+      operationId: plans_all_plans_retrieve
+      description: Get all plans grouped by user type.
+      tags:
+      - plans
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+          description: ''
+  /api/plans/coupons/apply/:
+    post:
+      operationId: plans_coupons_apply_create
+      description: Apply coupon to a plan and get discount details.
+      tags:
+      - plans
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ApplyCoupon'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/ApplyCoupon'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ApplyCoupon'
+        required: true
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApplyCoupon'
+          description: ''
+  /api/plans/coupons/validate/:
+    get:
+      operationId: plans_coupons_validate_retrieve
+      description: Validate if a coupon code is valid.
+      tags:
+      - plans
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Coupon'
+          description: ''
+  /api/plans/firestore_plans/:
+    get:
+      operationId: plans_firestore_plans_retrieve
+      description: |-
+        Get plans from Firestore root collection.
+        Falls back to DB when Firestore is unavailable.
+      tags:
+      - plans
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Plan'
+          description: ''
+  /api/schema/:
+    get:
+      operationId: schema_retrieve
+      description: |-
+        OpenApi3 schema for this API. Format can be selected via content negotiation.
+
+        - YAML: application/vnd.oai.openapi
+        - JSON: application/vnd.oai.openapi+json
+      parameters:
+      - in: query
+        name: format
+        schema:
+          type: string
+          enum:
+          - json
+          - yaml
+      - in: query
+        name: lang
+        schema:
+          type: string
+          enum:
+          - af
+          - ar
+          - ar-dz
+          - ast
+          - az
+          - be
+          - bg
+          - bn
+          - br
+          - bs
+          - ca
+          - ckb
+          - cs
+          - cy
+          - da
+          - de
+          - dsb
+          - el
+          - en
+          - en-au
+          - en-gb
+          - eo
+          - es
+          - es-ar
+          - es-co
+          - es-mx
+          - es-ni
+          - es-ve
+          - et
+          - eu
+          - fa
+          - fi
+          - fr
+          - fy
+          - ga
+          - gd
+          - gl
+          - he
+          - hi
+          - hr
+          - hsb
+          - hu
+          - hy
+          - ia
+          - id
+          - ig
+          - io
+          - is
+          - it
+          - ja
+          - ka
+          - kab
+          - kk
+          - km
+          - kn
+          - ko
+          - ky
+          - lb
+          - lt
+          - lv
+          - mk
+          - ml
+          - mn
+          - mr
+          - ms
+          - my
+          - nb
+          - ne
+          - nl
+          - nn
+          - os
+          - pa
+          - pl
+          - pt
+          - pt-br
+          - ro
+          - ru
+          - sk
+          - sl
+          - sq
+          - sr
+          - sr-latn
+          - sv
+          - sw
+          - ta
+          - te
+          - tg
+          - th
+          - tk
+          - tr
+          - tt
+          - udm
+          - ug
+          - uk
+          - ur
+          - uz
+          - vi
+          - zh-hans
+          - zh-hant
+      tags:
+      - schema
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/vnd.oai.openapi:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/yaml:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/vnd.oai.openapi+json:
+              schema:
+                type: object
+                additionalProperties: {}
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
+  /api/subscriptions/:
+    get:
+      operationId: subscriptions_list
+      description: ViewSet for user subscriptions.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - subscriptions
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSubscriptionList'
+          description: ''
+  /api/subscriptions/{id}/:
+    get:
+      operationId: subscriptions_retrieve
+      description: ViewSet for user subscriptions.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: A unique integer value identifying this Subscription.
+        required: true
+      tags:
+      - subscriptions
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/subscriptions/active/:
+    get:
+      operationId: subscriptions_active_retrieve
+      description: Get user's active subscription.
+      tags:
+      - subscriptions
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Subscription'
+          description: ''
+  /api/subscriptions/create-order/:
+    post:
+      operationId: subscriptions_create_order_create
+      description: Create Razorpay order for subscription payment.
+      tags:
+      - subscriptions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateOrder'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateOrder'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateOrder'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateOrder'
+          description: ''
+  /api/subscriptions/history/:
+    get:
+      operationId: subscriptions_history_list
+      description: Get user's payment history.
+      parameters:
+      - name: ordering
+        required: false
+        in: query
+        description: Which field to use when ordering the results.
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: A page number within the paginated result set.
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: A search term.
+        schema:
+          type: string
+      tags:
+      - subscriptions
+      security:
+      - tokenAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedPaymentList'
+          description: ''
+  /api/subscriptions/payment-health/:
+    get:
+      operationId: subscriptions_payment_health_retrieve
+      description: Quick backend readiness check for payment flow.
+      tags:
+      - subscriptions
+      security:
+      - tokenAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentHealth'
+          description: ''
+  /api/subscriptions/verify-payment/:
+    post:
+      operationId: subscriptions_verify_payment_create
+      description: Verify Razorpay payment signature.
+      tags:
+      - subscriptions
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyPayment'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VerifyPayment'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/VerifyPayment'
+        required: true
+      security:
+      - tokenAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VerifyPayment'
+          description: ''
+components:
+  schemas:
+    ApplyCoupon:
+      type: object
+      description: Serializer for applying coupon to a plan.
+      properties:
+        coupon_code:
+          type: string
+        plan_id:
+          type: string
+        plan_type:
+          $ref: '#/components/schemas/PlanTypeEnum'
+      required:
+      - coupon_code
+      - plan_id
+      - plan_type
+    CategoryEnum:
+      enum:
+      - photographer
+      - videographer
+      - dj
+      - catering
+      - decorator
+      - florist
+      - makeup
+      - invitation
+      - transportation
+      - venue
+      - other
+      type: string
+      description: |-
+        * `photographer` - Photographer
+        * `videographer` - Videographer
+        * `dj` - DJ/Music
+        * `catering` - Catering
+        * `decorator` - Decorator
+        * `florist` - Florist
+        * `makeup` - Makeup Artist
+        * `invitation` - Invitation Designer
+        * `transportation` - Transportation
+        * `venue` - Venue
+        * `other` - Other
+    Coupon:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 50
+        description:
+          type: string
+          maxLength: 255
+        discount_type:
+          $ref: '#/components/schemas/DiscountTypeEnum'
+        discount_value:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        min_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        max_discount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+          nullable: true
+        expiry_date:
+          type: string
+          format: date
+        is_valid:
+          type: boolean
+          readOnly: true
+      required:
+      - code
+      - discount_type
+      - discount_value
+      - expiry_date
+      - is_valid
+    CreateOrder:
+      type: object
+      description: Serializer for creating Razorpay order.
+      properties:
+        plan_id:
+          type: string
+        coupon_code:
+          type: string
+      required:
+      - plan_id
+    CustomUser:
+      type: object
+      description: Serializer for user matching Firestore users/{userId} schema.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user_id:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        name:
+          type: string
+          maxLength: 255
+        mobile:
+          type: string
+          maxLength: 20
+        role:
+          $ref: '#/components/schemas/CustomUserRoleEnum'
+        profilepic:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        is_verified:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        vendor_profile:
+          allOf:
+          - $ref: '#/components/schemas/VendorProfile'
+          readOnly: true
+        planner_packages:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlannerPackage'
+          readOnly: true
+      required:
+      - created_at
+      - email
+      - id
+      - is_verified
+      - planner_packages
+      - role
+      - updated_at
+      - user_id
+      - vendor_profile
+    CustomUserRoleEnum:
+      enum:
+      - EventHoster
+      - Vendor
+      - EventPlanner
+      type: string
+      description: |-
+        * `EventHoster` - Event Hoster
+        * `Vendor` - Vendor
+        * `EventPlanner` - Event Planner
+    DiscountTypeEnum:
+      enum:
+      - percentage
+      - fixed
+      type: string
+      description: |-
+        * `percentage` - Percentage
+        * `fixed` - Fixed Amount
+    EmailPasswordLogin:
+      type: object
+      description: Serializer for Firebase email/password login.
+      properties:
+        email:
+          type: string
+          format: email
+          description: User email
+        password:
+          type: string
+          writeOnly: true
+          description: User password
+      required:
+      - email
+      - password
+    FirebaseAuth:
+      type: object
+      description: Serializer for Firebase authentication.
+      properties:
+        id_token:
+          type: string
+          description: Firebase ID token
+        email:
+          type: string
+          format: email
+          description: User email (from Firebase)
+        name:
+          type: string
+          description: User display name
+          maxLength: 255
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleBf3Enum'
+          default: EventHoster
+          description: |-
+            User role
+
+            * `EventHoster` - EventHoster
+            * `Vendor` - Vendor
+            * `EventPlanner` - EventPlanner
+        mobile:
+          type: string
+          description: User phone number
+          maxLength: 20
+        profilepic:
+          type: string
+          format: uri
+          description: User profile picture URL
+      required:
+      - id_token
+    PaginatedCustomUserList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/CustomUser'
+    PaginatedPaymentList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Payment'
+    PaginatedPlanList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Plan'
+    PaginatedSubscriptionList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Subscription'
+    PatchedCustomUser:
+      type: object
+      description: Serializer for user matching Firestore users/{userId} schema.
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        user_id:
+          type: string
+          readOnly: true
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        name:
+          type: string
+          maxLength: 255
+        mobile:
+          type: string
+          maxLength: 20
+        role:
+          $ref: '#/components/schemas/CustomUserRoleEnum'
+        profilepic:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+        is_verified:
+          type: boolean
+          readOnly: true
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        vendor_profile:
+          allOf:
+          - $ref: '#/components/schemas/VendorProfile'
+          readOnly: true
+        planner_packages:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlannerPackage'
+          readOnly: true
+    PatchedUserDetailUpdate:
+      type: object
+      description: Serializer for updating user details.
+      properties:
+        name:
+          type: string
+          maxLength: 255
+        mobile:
+          type: string
+          maxLength: 20
+        profilepic:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+    Payment:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        razorpay_order_id:
+          type: string
+          readOnly: true
+        razorpay_payment_id:
+          type: string
+          readOnly: true
+          nullable: true
+        plan:
+          type: string
+        plan_name:
+          type: string
+          readOnly: true
+        amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        final_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        discount_amount:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        status:
+          $ref: '#/components/schemas/PaymentStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - amount
+      - created_at
+      - final_amount
+      - id
+      - plan
+      - plan_name
+      - razorpay_order_id
+      - razorpay_payment_id
+    PaymentHealth:
+      type: object
+      description: Serializer for payment health endpoint response.
+      properties:
+        success:
+          type: boolean
+        payment_backend_ready:
+          type: boolean
+        checks:
+          type: object
+          additionalProperties:
+            type: boolean
+        endpoints:
+          type: object
+          additionalProperties:
+            type: string
+      required:
+      - checks
+      - endpoints
+      - payment_backend_ready
+      - success
+    PaymentStatusEnum:
+      enum:
+      - pending
+      - completed
+      - failed
+      - cancelled
+      - refunded
+      type: string
+      description: |-
+        * `pending` - Pending
+        * `completed` - Completed
+        * `failed` - Failed
+        * `cancelled` - Cancelled
+        * `refunded` - Refunded
+    Plan:
+      type: object
+      properties:
+        id:
+          type: string
+          maxLength: 50
+        name:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+        price:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        final_price:
+          type: number
+          format: double
+          readOnly: true
+        currency:
+          type: string
+          maxLength: 3
+        leads:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        validity_days:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          description: Lead validity in days
+        discount_percentage:
+          type: number
+          format: double
+          description: Discount percentage
+        is_recommended:
+          type: boolean
+        features:
+          description: List of features included in plan
+        user_type:
+          $ref: '#/components/schemas/UserTypeEnum'
+      required:
+      - description
+      - final_price
+      - id
+      - leads
+      - name
+      - price
+      - user_type
+    PlanTypeEnum:
+      enum:
+      - vendor
+      - planner
+      type: string
+      description: |-
+        * `vendor` - vendor
+        * `planner` - planner
+    PlannerPackage:
+      type: object
+      description: Serializer for planner packages matching Firestore schema.
+      properties:
+        package_id:
+          type: string
+          readOnly: true
+        package_name:
+          type: string
+          maxLength: 255
+        business_name:
+          type: string
+          maxLength: 255
+        location:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+        service_details:
+          type: string
+        services:
+          description: Array of services
+        pricing:
+          nullable: true
+          description: Pricing structure
+        images:
+          description: Array of image URLs
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - business_name
+      - created_at
+      - location
+      - package_id
+      - package_name
+      - updated_at
+    Register:
+      type: object
+      description: Serializer for user registration via Firebase.
+      properties:
+        firebase_uid:
+          type: string
+          description: Firebase UID
+        email:
+          type: string
+          format: email
+          description: Email address
+        name:
+          type: string
+          description: User display name
+          maxLength: 255
+        mobile:
+          type: string
+          description: Phone number
+          maxLength: 20
+        role:
+          allOf:
+          - $ref: '#/components/schemas/RoleBf3Enum'
+          default: EventHoster
+          description: |-
+            User role
+
+            * `EventHoster` - EventHoster
+            * `Vendor` - Vendor
+            * `EventPlanner` - EventPlanner
+        profilepic:
+          type: string
+          format: uri
+          description: Profile picture URL
+      required:
+      - email
+      - firebase_uid
+      - name
+    RoleBf3Enum:
+      enum:
+      - EventHoster
+      - Vendor
+      - EventPlanner
+      type: string
+      description: |-
+        * `EventHoster` - EventHoster
+        * `Vendor` - Vendor
+        * `EventPlanner` - EventPlanner
+    Subscription:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        plan:
+          type: string
+        plan_name:
+          type: string
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/SubscriptionStatusEnum'
+        leads_remaining:
+          type: integer
+          readOnly: true
+        leads_used:
+          type: integer
+          readOnly: true
+        amount_paid:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,8}(?:\.\d{0,2})?$
+        start_date:
+          type: string
+          format: date-time
+          readOnly: true
+        end_date:
+          type: string
+          format: date-time
+          readOnly: true
+        days_remaining:
+          type: integer
+          readOnly: true
+        is_active:
+          type: boolean
+          description: Check if subscription is active.
+          readOnly: true
+      required:
+      - amount_paid
+      - days_remaining
+      - end_date
+      - id
+      - is_active
+      - leads_remaining
+      - leads_used
+      - plan
+      - plan_name
+      - start_date
+    SubscriptionStatusEnum:
+      enum:
+      - active
+      - inactive
+      - expired
+      - cancelled
+      - pending
+      type: string
+      description: |-
+        * `active` - Active
+        * `inactive` - Inactive
+        * `expired` - Expired
+        * `cancelled` - Cancelled
+        * `pending` - Pending
+    UserDetailUpdate:
+      type: object
+      description: Serializer for updating user details.
+      properties:
+        name:
+          type: string
+          maxLength: 255
+        mobile:
+          type: string
+          maxLength: 20
+        profilepic:
+          type: string
+          format: uri
+          nullable: true
+          maxLength: 200
+    UserTypeEnum:
+      enum:
+      - vendor
+      - planner
+      type: string
+      description: |-
+        * `vendor` - Vendor/Partner
+        * `planner` - Event Planner
+    VendorOnboarding:
+      type: object
+      description: Serializer for vendor onboarding/profile setup.
+      properties:
+        business_name:
+          type: string
+          maxLength: 255
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        location:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+        services:
+          type: array
+          items:
+            type: string
+          description: Array of services offered
+        service_details:
+          type: string
+        pricing:
+          description: Pricing structure
+        images:
+          type: array
+          items:
+            type: string
+            format: uri
+          description: Array of image URLs
+        image:
+          type: string
+          format: uri
+          description: Single image URL
+      required:
+      - business_name
+      - category
+      - location
+    VendorProfile:
+      type: object
+      description: Serializer for vendor profile matching Firestore schema.
+      properties:
+        firestore_user_id:
+          type: string
+          readOnly: true
+        business_name:
+          type: string
+          maxLength: 255
+        category:
+          $ref: '#/components/schemas/CategoryEnum'
+        location:
+          type: string
+          maxLength: 255
+        description:
+          type: string
+        services:
+          description: Array of services offered
+        service_details:
+          type: string
+          description: Detailed service description
+        pricing:
+          nullable: true
+          description: Pricing structure (flexible format)
+        rating:
+          type: number
+          format: double
+        rating_count:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        rating_total:
+          type: number
+          format: double
+          nullable: true
+        images:
+          description: Array of image URLs
+        image:
+          type: string
+          format: uri
+          nullable: true
+          description: Legacy single image URL
+          maxLength: 200
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - business_name
+      - category
+      - created_at
+      - firestore_user_id
+      - location
+      - updated_at
+    VerifyPayment:
+      type: object
+      description: Serializer for verifying payment.
+      properties:
+        razorpay_payment_id:
+          type: string
+        razorpay_order_id:
+          type: string
+        razorpay_signature:
+          type: string
+      required:
+      - razorpay_order_id
+      - razorpay_payment_id
+      - razorpay_signature
+  securitySchemes:
+    tokenAuth:
+      type: http
+      scheme: bearer

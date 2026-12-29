@@ -1,0 +1,11 @@
+Django==4.2.0
+djangorestframework==3.14.0
+django-cors-headers==4.0.0
+firebase-admin==6.1.0
+python-decouple==3.8
+python-dotenv==1.0.0
+Pillow==11.0.0
+django-filter==23.2
+drf-spectacular==0.26.2
+razorpay==2.0.1
+gunicorn==23.0.0
